@@ -28,7 +28,7 @@ const UserCard = React.memo(
     handleToggleCanChat,
     handleToggleAdmin,
     handleOpenPermissions,
-    handleOpenCredits,
+   
     handleOpenNotes,
     formatLastOnline,
   }: {
@@ -39,7 +39,7 @@ const UserCard = React.memo(
     handleToggleCanChat: (uid: string, isPermitted: boolean) => void;
     handleToggleAdmin: (uid: string, isAdmin: boolean) => void;
     handleOpenPermissions: (user: UserProfile) => void;
-    handleOpenCredits: (user: UserProfile) => void;
+  
     handleOpenNotes: (user: UserProfile) => void;
     formatLastOnline: (ts: number) => string;
   }) => {
@@ -165,7 +165,7 @@ const UserCard = React.memo(
           </button>
         </div>
 
-        {/* Action buttons row 2 — Pages / Credits / Notes */}
+        {/* Action buttons row 2 — Pages  / Notes */}
         <div className="flex gap-2">
           {!user.isAdmin && (
             <button
@@ -181,16 +181,7 @@ const UserCard = React.memo(
             </button>
           )}
 
-          <button
-            onClick={() => handleOpenCredits(user)}
-            title="Manage tool credits"
-            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-medium
-              border border-indigo-200 dark:border-indigo-500/20
-              bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400
-              hover:bg-indigo-100 dark:hover:bg-indigo-500/15 transition-all"
-          >
-            <Zap className="w-3 h-3" /> Credits
-          </button>
+
 
           <button
             onClick={() => handleOpenNotes(user)}

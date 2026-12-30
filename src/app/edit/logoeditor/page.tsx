@@ -31,7 +31,6 @@ import { IoLogoBuffer } from "react-icons/io";
 
 import { useAuth } from "@/lib/auth/AuthContext";
 import { logActivity } from "@/lib/firebase/firebase.actions.firestore/offlineLogger";
-import { CreditGate, CreditBadge } from "@/lib/components/creditComponent/CreditGate";
 
 /* ════════════════════════════════════════════
    TYPES
@@ -669,25 +668,15 @@ export default function LogoMaker() {
               <ZoomIn className="w-3.5 h-3.5" />
             </ToolBtn>
           </div>
-          <CreditBadge toolId={TOOL_ID} />
+
           {/* Download */}
-          <CreditGate toolId={TOOL_ID}>
-            {({ onAction, hasCredits, isUnlimited, loading }) => (
-              <button
-                onClick={() => onAction(() => downloadCanvas(true))} // Changed this line
-                disabled={loading || (!hasCredits && !isUnlimited)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
+          <button
+            onClick={() => downloadCanvas} // Changed this line
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
       bg-indigo-500 hover:bg-indigo-600 text-white transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                {loading
-                  ? "Loading…"
-                  : !hasCredits && !isUnlimited
-                    ? "No Credits Left"
-                    : "Download"}
-              </button>
-            )}
-          </CreditGate>
+          >
+            <Download className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 

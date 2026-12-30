@@ -242,7 +242,7 @@ export const navItems: NavItem[] = [
     pagePermissionId: "matcher",
     sublinks: [],
   },
-  {
+  /*{
     name: "Directory",
     href: "/Directory",
     icon: Folder,
@@ -258,7 +258,7 @@ export const navItems: NavItem[] = [
         sublinks: [],
       },
     ],
-  },
+  },*/
   {
     name: "Message",
     href: "/message",

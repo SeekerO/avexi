@@ -26,7 +26,6 @@ import { useUserPresence } from "@/lib/hooks/useUserPresence";
 
 import PermissionsModal from "./component/PermissionsModal";
 import UserCard from "./component/UserCard";
-import CreditsModal from "./component/creditModal";
 import NotesModal from "./component/notesModal";
 
 declare global {
@@ -86,7 +85,7 @@ interface Net3DProps {
   onToggleAdmin: (uid: string, cur: boolean) => void;
   onToggleAccess: (uid: string, cur: boolean) => void;
   onOpenPermissions: (u: UserProfile) => void;
-  onOpenCredits: (u: UserProfile) => void;
+  
   onOpenNotes: (u: UserProfile) => void;
   formatLastOnline: (ts: number) => string;
 }
@@ -99,7 +98,7 @@ function NetworkView3D({
   onToggleAdmin,
   onToggleAccess,
   onOpenPermissions,
-  onOpenCredits,
+ 
   onOpenNotes,
   formatLastOnline,
 }: Net3DProps) {
@@ -733,7 +732,7 @@ function NetworkView3D({
               </button>
             </div>
 
-            {/* Action row 2 — Pages / Credits / Notes */}
+            {/* Action row 2 — Pages  / Notes */}
             <div className="flex gap-2 px-4 pb-4">
               {!selectedUser.isAdmin && (
                 <button
@@ -751,20 +750,7 @@ function NetworkView3D({
                   <Key className="w-3 h-3" /> Pages
                 </button>
               )}
-              <button
-                onClick={() => {
-                  onOpenCredits(selectedUser);
-                  setSelectedUser(null);
-                }}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-semibold border transition-all"
-                style={{
-                  background: "rgba(99,102,241,0.1)",
-                  border: "1px solid rgba(99,102,241,0.25)",
-                  color: "#a5b4fc",
-                }}
-              >
-                <Zap className="w-3 h-3" /> Credits
-              </button>
+   
               <button
                 onClick={() => {
                   onOpenNotes(selectedUser);
@@ -808,7 +794,7 @@ export default function AdminPanel() {
   const [selPermissions, setSelPermissions] = useState<UserProfile | null>(
     null,
   );
-  const [selCredits, setSelCredits] = useState<UserProfile | null>(null);
+
   const [selNotes, setSelNotes] = useState<UserProfile | null>(null);
 
   const currentUserId = user?.uid ?? "";
@@ -971,7 +957,7 @@ export default function AdminPanel() {
                   onToggleAdmin={handleToggleAdmin}
                   onToggleAccess={handleToggleAccess}
                   onOpenPermissions={setSelPermissions}
-                  onOpenCredits={setSelCredits}
+                 
                   onOpenNotes={setSelNotes}
                   formatLastOnline={formatLastOnline}
                 />
@@ -1058,7 +1044,7 @@ export default function AdminPanel() {
                             handleToggleCanChat={handleToggleAccess}
                             handleToggleAdmin={handleToggleAdmin}
                             handleOpenPermissions={setSelPermissions}
-                            handleOpenCredits={setSelCredits}
+                        
                             handleOpenNotes={setSelNotes}
                             formatLastOnline={formatLastOnline}
                           />
@@ -1089,9 +1075,7 @@ export default function AdminPanel() {
           onSave={handleSavePermissions}
         />
       )}
-      {selCredits && (
-        <CreditsModal user={selCredits} onClose={() => setSelCredits(null)} />
-      )}
+
       {selNotes && (
         <NotesModal
           user={selNotes}

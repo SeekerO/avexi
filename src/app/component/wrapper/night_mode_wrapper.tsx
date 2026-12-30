@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { usePathname } from "next/navigation";
 import MessageNotification from "../messageNotification";
 import IncomingCallToast from "../callNotificationOverlay";
-import AiAssistant from "../aiAssistant";
+
 import AdminFloatingToolbar from "../../admin/Adminfloatingtoolbar";
 
 interface WrapperProps {
@@ -34,18 +34,8 @@ const ThemeWrapper: React.FC<WrapperProps> = ({ children }) => {
   return (
     <main className="flex h-screen w-screen overflow-hidden font-sans bg-grid">
       {showSidebar && <Sidebar />}
-
-      <MessageNotification />
-
-      {/*
-        Both AiAssistant and AdminFloatingToolbar manage their own
-        `fixed` positioning (AdminFloatingToolbar via a React portal).
-        Render them as direct children of <main> — never wrap them
-        together in another positioned div.
-      */}
-
-      {isAuthenticated && <AiAssistant />}
       {user?.isAdmin && <AdminFloatingToolbar />}
+      <MessageNotification />
 
       <div
         className={[

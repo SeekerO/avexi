@@ -4,7 +4,6 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 import { FileCog } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { logActivity } from "@/lib/firebase/firebase.actions.firestore/offlineLogger";
-import { CreditGate, CreditBadge } from "@/lib/components/creditComponent/CreditGate";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface DtrRow {
@@ -26,8 +25,6 @@ interface Employee {
 
 type TimeMode = "24h" | "12h";
 type TimePattern = "hh:mm" | "hh:mm:ss";
-
-const TOOL_ID = "resadjuster";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const toBase64 = (file: File): Promise<{ base64: string; mediaType: string }> =>
@@ -621,83 +618,54 @@ const TimeCardExtractor: React.FC = () => {
           </div>
 
           {/* ── Drag & Drop Zone ── */}
-          <CreditGate toolId={TOOL_ID}>
-            {({ onAction, hasCredits, isUnlimited, loading }) => (
+          <div
+            ref={dropRef}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragOver(true);
+            }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={onDrop}
+            className={`relative rounded-2xl border-2 border-dashed transition-all mb-6 ${
+              dragOver
+                ? "border-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 scale-[1.01]"
+                : "border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.02]"
+            }`}
+          >
+            <label className="flex flex-col items-center justify-center py-10 cursor-pointer gap-3">
               <div
-                ref={dropRef}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragOver(true);
-                }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragOver(false);
-                  // WRAP: Use onAction to trigger the logic and deduct credit
-                  onAction(() => handleFiles(e.dataTransfer.files));
-                }}
-                className={`relative rounded-2xl border-2 border-dashed transition-all mb-6 ${
+                className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transition-all ${
                   dragOver
-                    ? "border-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 scale-[1.01]"
-                    : "border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.02]"
-                } ${!hasCredits && !isUnlimited ? "opacity-60 grayscale pointer-events-none" : ""}`}
+                    ? "scale-110 bg-indigo-100 dark:bg-indigo-500/20"
+                    : "bg-slate-100 dark:bg-white/[0.05]"
+                }`}
               >
-                <label className="flex flex-col items-center justify-center py-10 cursor-pointer gap-3">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl bg-slate-100 dark:bg-white/[0.05]">
-                    {loading ? (
-                      "⏳"
-                    ) : !hasCredits && !isUnlimited ? (
-                      "🔒"
-                    ) : (
-                      <div
-                        className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transition-all
-                bg-slate-100 dark:bg-white/[0.05]
-                ${dragOver ? "scale-110 bg-indigo-100 dark:bg-indigo-500/20" : ""}`}
-                      >
-                        {dragOver ? "📂" : "📤"}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="text-center">
-                    <p className="font-syne font-semibold text-sm text-slate-600 dark:text-slate-300">
-                      {loading ? (
-                        "Checking credits..."
-                      ) : !hasCredits && !isUnlimited ? (
-                        "Unlock more credits to scan DTRs"
-                      ) : (
-                        <span className="font-syne font-semibold text-sm text-slate-600 dark:text-slate-300">
-                          {dragOver
-                            ? "Drop to add employees"
-                            : "Drag & drop DTR photos here"}
-                        </span>
-                      )}
-                    </p>
-
-                    <p className="font-dm-mono text-xs mt-1 mb-2 text-slate-400 dark:text-slate-500">
-                      or click to browse · supports multiple files
-                    </p>
-                    <CreditBadge toolId={TOOL_ID} />
-                  </div>
-
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    className="hidden"
-                    disabled={loading || (!hasCredits && !isUnlimited)}
-                    onChange={(e) => {
-                      if (e.target.files) {
-                        const files = e.target.files;
-                        // WRAP: Trigger action on click/select
-                        onAction(() => handleFiles(files));
-                      }
-                    }}
-                  />
-                </label>
+                {dragOver ? "📂" : "📤"}
               </div>
-            )}
-          </CreditGate>
+
+              <div className="text-center">
+                <p className="font-syne font-semibold text-sm text-slate-600 dark:text-slate-300">
+                  {dragOver
+                    ? "Drop to add employees"
+                    : "Drag & drop DTR photos here"}
+                </p>
+                <p className="font-dm-mono text-xs mt-1 text-slate-400 dark:text-slate-500">
+                  or click to browse · supports multiple files
+                </p>
+              </div>
+
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files) handleFiles(e.target.files);
+                  e.target.value = ""; // allows re-selecting the same file
+                }}
+              />
+            </label>
+          </div>
 
           {/* ── Employee tabs + panel ── */}
           {employees.length > 0 && (

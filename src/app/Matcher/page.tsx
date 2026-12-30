@@ -14,7 +14,6 @@ import {
   ResultItem,
 } from "./components/supporting";
 import { logActivity } from "@/lib/firebase/firebase.actions.firestore/offlineLogger";
-import { CreditGate, CreditBadge } from "@/lib/components/creditComponent/CreditGate";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -45,13 +44,34 @@ const MATCH_TYPE_STYLES: Record<
   AIMatchResult["matchType"],
   { label: string; className: string }
 > = {
-  exact:       { label: "Exact",       className: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
-  nickname:    { label: "Nickname",    className: "bg-violet-500/15 text-violet-400 border-violet-500/30" },
-  transposed:  { label: "Transposed",  className: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
-  abbreviated: { label: "Abbreviated", className: "bg-sky-500/15 text-sky-400 border-sky-500/30" },
-  phonetic:    { label: "Phonetic",    className: "bg-pink-500/15 text-pink-400 border-pink-500/30" },
-  other:       { label: "Other",       className: "bg-slate-500/15 text-slate-400 border-slate-500/30" },
-  no_match:    { label: "No Match",    className: "bg-red-500/15 text-red-400 border-red-500/30" },
+  exact: {
+    label: "Exact",
+    className: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+  },
+  nickname: {
+    label: "Nickname",
+    className: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+  },
+  transposed: {
+    label: "Transposed",
+    className: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+  },
+  abbreviated: {
+    label: "Abbreviated",
+    className: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+  },
+  phonetic: {
+    label: "Phonetic",
+    className: "bg-pink-500/15 text-pink-400 border-pink-500/30",
+  },
+  other: {
+    label: "Other",
+    className: "bg-slate-500/15 text-slate-400 border-slate-500/30",
+  },
+  no_match: {
+    label: "No Match",
+    className: "bg-red-500/15 text-red-400 border-red-500/30",
+  },
 };
 
 // ── AI Result Card ────────────────────────────────────────────────────────────
@@ -71,7 +91,9 @@ const AIResultItem = ({ result }: { result: AIMatchResult }) => {
       {/* AI badge */}
       <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/30">
         <Sparkles className="w-2.5 h-2.5 text-violet-400" />
-        <span className="text-[9px] font-bold text-violet-400 uppercase tracking-wider">AI</span>
+        <span className="text-[9px] font-bold text-violet-400 uppercase tracking-wider">
+          AI
+        </span>
       </div>
 
       <div className="flex items-start justify-between mb-2 pr-14">
@@ -89,8 +111,12 @@ const AIResultItem = ({ result }: { result: AIMatchResult }) => {
           </div>
         </div>
         <div className="flex flex-col items-center justify-center h-12 w-12 rounded-xl border border-violet-500/30 bg-violet-500/10 flex-shrink-0 ml-2">
-          <span className={`text-lg font-bold ${scoreColor}`}>{result.score}</span>
-          <span className="text-[8px] uppercase font-black text-slate-500">%</span>
+          <span className={`text-lg font-bold ${scoreColor}`}>
+            {result.score}
+          </span>
+          <span className="text-[8px] uppercase font-black text-slate-500">
+            %
+          </span>
         </div>
       </div>
 
@@ -106,9 +132,13 @@ const AIResultItem = ({ result }: { result: AIMatchResult }) => {
           className="flex items-center gap-1 text-[10px] text-slate-500 hover:text-slate-300 transition-colors"
         >
           {expanded ? (
-            <>Hide reason <ChevronUp className="w-3 h-3" /></>
+            <>
+              Hide reason <ChevronUp className="w-3 h-3" />
+            </>
           ) : (
-            <>Why? <ChevronDown className="w-3 h-3" /></>
+            <>
+              Why? <ChevronDown className="w-3 h-3" />
+            </>
           )}
         </button>
       </div>
@@ -122,7 +152,9 @@ const AIResultItem = ({ result }: { result: AIMatchResult }) => {
       {/* Secondary columns */}
       {(result.source[1] || result.bestMatch?.[1]) && (
         <div className="mt-3 pt-3 border-t border-slate-100/10 grid grid-cols-2 gap-4">
-          <span className="text-xs text-slate-500 truncate">{result.source[1] ?? "—"}</span>
+          <span className="text-xs text-slate-500 truncate">
+            {result.source[1] ?? "—"}
+          </span>
           <span className="text-xs text-violet-500/70 truncate">
             {result.bestMatch?.[1] ?? "—"}
           </span>
@@ -155,8 +187,8 @@ const AIPanel = ({
         <Sparkles className="w-12 h-12 text-violet-400 mb-4" />
         <p className="text-sm font-bold text-slate-300">AI Analysis Idle</p>
         <p className="text-xs text-slate-500 mt-1 max-w-xs">
-          Run a fuzzy match first, then use AI to find additional matches in
-          the unmatched list.
+          Run a fuzzy match first, then use AI to find additional matches in the
+          unmatched list.
         </p>
       </div>
     );
@@ -225,7 +257,9 @@ const AIPanel = ({
     return (
       <div className="h-full flex flex-col items-center justify-center text-center p-8 opacity-50">
         <Sparkles className="w-10 h-10 text-violet-400 mb-3" />
-        <p className="text-sm font-bold text-slate-300">No Additional Matches</p>
+        <p className="text-sm font-bold text-slate-300">
+          No Additional Matches
+        </p>
         <p className="text-xs text-slate-500 mt-1">
           AI couldn't find confident matches for the remaining unmatched rows.
         </p>
@@ -238,7 +272,8 @@ const AIPanel = ({
       <div className="flex items-center gap-2 px-1 pb-1 border-b border-white/[0.06]">
         <Sparkles className="w-3.5 h-3.5 text-violet-400" />
         <span className="text-[11px] font-bold text-violet-400 uppercase tracking-wider">
-          {aiResults.length} AI-discovered match{aiResults.length !== 1 ? "es" : ""}
+          {aiResults.length} AI-discovered match
+          {aiResults.length !== 1 ? "es" : ""}
         </span>
       </div>
       {aiResults.map((result, index) => (
@@ -314,11 +349,11 @@ const Matcher = () => {
     try {
       // Use unmatched rows as the sources for AI to re-examine
       const sources: string[][] = (res.unmatched ?? []).map((r: any[]) =>
-        r.map((v) => String(v ?? ""))
+        r.map((v) => String(v ?? "")),
       );
 
       const dataset2Strings: string[][] = (res.data2 ?? []).map((r: any[]) =>
-        r.map((v) => String(v ?? ""))
+        r.map((v) => String(v ?? "")),
       );
 
       if (sources.length === 0) {
@@ -346,7 +381,8 @@ const Matcher = () => {
         });
 
         const bordData = await bordRes.json();
-        if (!bordRes.ok) throw new Error(bordData.error ?? "AI request failed.");
+        if (!bordRes.ok)
+          throw new Error(bordData.error ?? "AI request failed.");
         setAiResults(bordData.results ?? []);
         setAiHasRun(true);
         setAiLoading(false);
@@ -377,7 +413,11 @@ const Matcher = () => {
       }
 
       // Filter out no_match results
-      setAiResults(allResults.filter((r) => r.matchType !== "no_match" && r.bestMatch !== null));
+      setAiResults(
+        allResults.filter(
+          (r) => r.matchType !== "no_match" && r.bestMatch !== null,
+        ),
+      );
       setAiHasRun(true);
     } catch (err: any) {
       setAiError(err.message ?? "AI analysis failed.");
@@ -425,7 +465,6 @@ const Matcher = () => {
   return (
     <div className="h-screen w-screen bg-slate-50 dark:bg-[#0b0e14] text-slate-600 dark:text-slate-200 font-sans antialiased flex flex-col p-4 lg:p-6 overflow-hidden transition-colors duration-300">
       <main className="flex-1 w-full flex flex-col lg:flex-row gap-6 min-h-0">
-
         {/* ── Side Panels ── */}
         <section className="flex flex-col w-full lg:w-[40%] gap-4 h-full">
           <DataSetPanel
@@ -448,7 +487,6 @@ const Matcher = () => {
 
         {/* ── Results Panel ── */}
         <section className="flex flex-col w-full lg:w-[60%] bg-white dark:bg-[#11161d] border border-slate-200 dark:border-slate-800/60 rounded-2xl shadow-xl p-6 h-full overflow-hidden">
-
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
@@ -458,30 +496,21 @@ const Matcher = () => {
               <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Comparison Analysis
               </h2>
-              <CreditBadge toolId={TOOL_ID} />
             </div>
 
             <div className="flex items-center gap-3">
               {dataset1 && dataset2 && !res && (
-                <CreditGate toolId={TOOL_ID}>
-                  {({ onAction, hasCredits, isUnlimited, loading: cLoading }) => (
-                    <button
-                      onClick={() => onAction(handleMatchingMethod)}
-                      disabled={cLoading || (!hasCredits && !isUnlimited)}
-                      className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl
+                <button
+                  onClick={() => handleMatchingMethod()}
+                  className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl
                         bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700
                         text-white text-sm font-medium transition-colors
                         disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {cLoading
-                        ? "Processing..."
-                        : !hasCredits && !isUnlimited
-                          ? "No Credits Left"
-                          : "Run Match"}
-                    </button>
-                  )}
-                </CreditGate>
+                >
+                  {loading ? "Running..." : "Run Match"}
+                </button>
               )}
+
               {res && (
                 <button
                   onClick={handleDeleteData}
@@ -517,7 +546,7 @@ const Matcher = () => {
                   </span>
                 )}
               </button>
-
+              {/*
               <button
                 onClick={() => {
                   setActiveTab("ai");
@@ -536,7 +565,7 @@ const Matcher = () => {
                     +{aiMatchCount}
                   </span>
                 )}
-              </button>
+              </button>*/}
             </div>
           )}
 

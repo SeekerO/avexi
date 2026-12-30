@@ -38,36 +38,12 @@ const ADMIN_ACTIONS: AdminAction[] = [
     description: "Users & permissions",
   },
   {
-    label: "Time Log",
-    href: "/admin/timelog",
-    icon: FolderClock,
-    accent: "from-indigo-500/20 to-violet-600/10",
-    iconBg: "bg-indigo-500/15 border-indigo-500/25 text-indigo-400",
-    description: "DTR & attendance",
-  },
-  {
     label: "User Log",
     href: "/admin/log",
     icon: Logs,
     accent: "from-sky-500/20 to-blue-600/10",
     iconBg: "bg-sky-500/15 border-sky-500/25 text-sky-400",
     description: "Activity history",
-  },
-  // {
-  //   label: "Log Book",
-  //   href: "/admin/logbook",
-  //   icon: TestTube,
-  //   accent: "from-amber-500/20 to-orange-600/10",
-  //   iconBg: "bg-amber-500/15 border-amber-500/25 text-amber-400",
-  //   description: "Document logbook",
-  // },
-  {
-    label: "Inventory",
-    href: "/admin/inventory",
-    icon: Package,
-    accent: "from-emerald-500/20 to-green-600/10",
-    iconBg: "bg-emerald-500/15 border-emerald-500/25 text-emerald-400",
-    description: "Property tracking",
   },
 ];
 

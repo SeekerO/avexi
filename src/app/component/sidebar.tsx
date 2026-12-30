@@ -600,7 +600,7 @@ const SidebarContent = ({
 
         {!collapsed && (
           <p className="text-center mt-1.5 text-[10px] text-gray-300 dark:text-white/10 font-mono">
-            Avexi v5.0.0
+            {process.env.NEXT_PUBLIC_VERSION || "?.?.?"}
           </p>
         )}
       </div>

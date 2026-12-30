@@ -16,20 +16,12 @@ import {
 import { IoIosColorWand } from "react-icons/io";
 import { logActivity } from "@/lib/firebase/firebase.actions.firestore/offlineLogger";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { CreditGate, CreditBadge } from "@/lib/components/creditComponent/CreditGate";
 
 /* ─────────────────────────────────────────────
    Types
 ───────────────────────────────────────────── */
 type Stage = "idle" | "preview" | "processing" | "done" | "error";
 type Engine = "api" | "local";
-
-interface Credits {
-  totalCredits: number;
-  subscriptionCredits: number;
-  paygCredits: number;
-  freeCalls: number;
-}
 
 const TOOL_ID = "bgremover";
 
@@ -309,19 +301,6 @@ export default function BackgroundRemover() {
             {/* ── Engine toggle pill ── */}
             <div className="flex items-center gap-1 p-1 rounded-lg bg-gray-100 dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.06]">
               <button
-                onClick={() => switchEngine("api")}
-                title="remove.bg API — works on any subject, costs a credit"
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all duration-150
-                                    ${
-                                      engine === "api"
-                                        ? "bg-white dark:bg-white/10 text-indigo-600 dark:text-indigo-400 shadow-sm"
-                                        : "text-gray-400 dark:text-white/30 hover:text-gray-600 dark:hover:text-white/50"
-                                    }`}
-              >
-                <Wifi className="w-3 h-3" />
-                API
-              </button>
-              <button
                 onClick={() => switchEngine("local")}
                 title="MediaPipe — free, runs in browser, selfies/portraits only"
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all duration-150
@@ -335,8 +314,6 @@ export default function BackgroundRemover() {
                 Local
               </button>
             </div>
-
-            <CreditBadge toolId={TOOL_ID} />
 
             {/* Local model status badge */}
             {engine === "local" && (
@@ -525,32 +502,20 @@ export default function BackgroundRemover() {
                   </div>
                 )}
 
-                <CreditGate toolId={TOOL_ID}>
-                  {({ onAction, hasCredits, isUnlimited, loading }) => (
-                    <button
-                      onClick={() => onAction(removeBackground)} // Changed this line
-                      disabled={
-                        (engine === "local" && !modelLoaded) ||
-                        (!hasCredits && !isUnlimited)
-                      }
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
+                <button
+                  onClick={() => removeBackground()} // Changed this line
+                  disabled={engine === "local" && !modelLoaded}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
                       bg-indigo-500 hover:bg-indigo-600 text-white transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      {loading ? (
-                        "Loading…"
-                      ) : !hasCredits && !isUnlimited ? (
-                        "No Credits Left"
-                      ) : (
-                        <>
-                          {engine === "local" && !modelLoaded
-                            ? "Loading AI…"
-                            : "Remove Background"}
-                        </>
-                      )}
-                    </button>
-                  )}
-                </CreditGate>
+                >
+                  <Download className="w-3.5 h-3.5" />
+
+                  <>
+                    {engine === "local" && !modelLoaded
+                      ? "Loading AI…"
+                      : "Remove Background"}
+                  </>
+                </button>
 
                 {stage === "error" && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 bg-white/60 dark:bg-black/30">

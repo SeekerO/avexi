@@ -11,7 +11,6 @@ import {
 import { MdOpacity } from "react-icons/md";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { logActivity } from "@/lib/firebase/firebase.actions.firestore/offlineLogger";
-import { CreditGate, CreditBadge } from "@/lib/components/creditComponent/CreditGate";
 
 interface ImageMeta {
   name: string;
@@ -149,7 +148,6 @@ export default function ResolutionAdjuster() {
 
           <div className="flex items-center gap-3">
             {/* Live credit badge in header */}
-            <CreditBadge toolId={TOOL_ID} />
 
             {previews && (
               <button
@@ -259,32 +257,16 @@ export default function ResolutionAdjuster() {
                   </div>
                 ))}
 
-                {/*
-                 * CreditGate wraps the download button.
-                 * Each successful download deducts 1 credit from
-                 * user_credits/{uid}/res_adjuster in Firebase.
-                 * If credits are exhausted, the UpgradeModal is shown instead.
-                 */}
-                <CreditGate toolId={TOOL_ID}>
-                  {({ onAction, hasCredits, isUnlimited, loading }) => (
-                    <button
-                      onClick={() => onAction(performDownload)}
-                      disabled={loading || (!hasCredits && !isUnlimited)}
-                      className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl
+                <button
+                  onClick={() => performDownload()}
+                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl
                         bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700
                         text-white text-sm font-medium
                         transition-colors mt-2
                         disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <Download className="w-4 h-4" />
-                      {loading
-                        ? "Loading…"
-                        : !hasCredits && !isUnlimited
-                          ? "No Credits Left"
-                          : "Download image"}
-                    </button>
-                  )}
-                </CreditGate>
+                >
+                  <Download className="w-4 h-4" />
+                </button>
               </div>
             )}
           </div>

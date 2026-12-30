@@ -34,12 +34,6 @@ import Image from "next/image";
 import Logo from "@/../public/Avexi.png";
 import ConversionItem from "./item";
 import { useAuth } from "@/lib/auth/AuthContext";
-import {
-  CreditGate,
-  CreditBadge,
-} from "@/lib/components/creditComponent/CreditGate";
-
-const TOOL_ID = "pdf";
 
 export type ConversionMode =
   | "pdf-to-word"
@@ -172,7 +166,12 @@ interface ImageFormatPickerProps {
   onChange: (format: ImageFormat) => void;
 }
 
-const IMAGE_FORMATS: { id: ImageFormat; label: string; desc: string; icon: string }[] = [
+const IMAGE_FORMATS: {
+  id: ImageFormat;
+  label: string;
+  desc: string;
+  icon: string;
+}[] = [
   {
     id: "png",
     label: "PNG",
@@ -187,7 +186,10 @@ const IMAGE_FORMATS: { id: ImageFormat; label: string; desc: string; icon: strin
   },
 ];
 
-const ImageFormatPicker: React.FC<ImageFormatPickerProps> = ({ value, onChange }) => (
+const ImageFormatPicker: React.FC<ImageFormatPickerProps> = ({
+  value,
+  onChange,
+}) => (
   <div className="bg-white dark:bg-[#0d0d1a] border border-slate-200 dark:border-white/[0.06] rounded-3xl p-6 mb-6 shadow-sm dark:shadow-none">
     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-white/20 mb-1">
       Image Format
@@ -296,7 +298,7 @@ const PDFConverter: React.FC = () => {
         label: "PDF → Word",
         icon: FileDown,
         accept: ".pdf",
-        outputExt: ".txt",
+        outputExt: ".docx",
         description: "Extract text from PDF",
         color: "text-indigo-500",
       },
@@ -366,7 +368,7 @@ const PDFConverter: React.FC = () => {
         color: "text-rose-500",
       },
     ],
-    []
+    [],
   );
 
   const currentMode = allModes.find((m) => m.id === mode);
@@ -381,7 +383,7 @@ const PDFConverter: React.FC = () => {
 
   const generateOutputName = (
     inputName: string,
-    newExtension: string
+    newExtension: string,
   ): string => inputName.replace(/\.[^/.]+$/, "") + newExtension;
 
   const processFiles = (selectedFiles: File[]) => {
@@ -416,8 +418,7 @@ const PDFConverter: React.FC = () => {
     processFiles(Array.from(e.dataTransfer.files));
   };
 
-  const removeFile = (id: string) =>
-    setFiles(files.filter((f) => f.id !== id));
+  const removeFile = (id: string) => setFiles(files.filter((f) => f.id !== id));
 
   const clearAll = () => {
     files.forEach((f) => {
@@ -474,9 +475,8 @@ const PDFConverter: React.FC = () => {
           files.map((f) => ({
             ...f,
             status: "error",
-            error:
-              error instanceof Error ? error.message : "Conversion failed",
-          }))
+            error: error instanceof Error ? error.message : "Conversion failed",
+          })),
         );
       }
     } else {
@@ -606,7 +606,6 @@ const PDFConverter: React.FC = () => {
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-white/20">
               Select Mode
             </p>
-            <CreditBadge toolId={TOOL_ID} />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {allModes.map((m) => {
@@ -756,52 +755,42 @@ const PDFConverter: React.FC = () => {
 
         {/* Convert button */}
         {files.length > 0 && files.every((f) => f.status === "ready") && (
-          <CreditGate toolId={TOOL_ID}>
-            {({ onAction, hasCredits, isUnlimited, loading }) => (
-              <button
-                onClick={() => onAction(handleConvert)}
-                disabled={
-                  (converting && loading) || (!hasCredits && !isUnlimited)
-                }
-                className={`flex items-center justify-center gap-2 w-full py-2.5 rounded-xl
-                  text-white text-sm font-medium transition-colors mt-2
-                  disabled:opacity-50 disabled:cursor-not-allowed
-                  ${
-                    mode === "pdf-to-pptx"
-                      ? "bg-orange-500 hover:bg-orange-600 active:bg-orange-700"
-                      : mode === "pdf-to-image"
-                        ? "bg-rose-500 hover:bg-rose-600 active:bg-rose-700"
-                        : "bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700"
-                  }`}
-              >
-                <Download className="w-4 h-4" />
-                {loading ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Processing…
-                  </>
-                ) : !hasCredits && !isUnlimited ? (
-                  "No Credits Left"
-                ) : (
-                  <>
-                    <CurrentIcon className="w-5 h-5" />
-                    Convert {files.length}{" "}
-                    {files.length === 1 ? "File" : "Files"}
-                    {mode === "pdf-to-pptx" && (
-                      <span className="ml-1 text-[10px] uppercase tracking-widest opacity-70">
-                        ({pptxSlideMode})
-                      </span>
-                    )}
-                    {mode === "pdf-to-image" && (
-                      <span className="ml-1 text-[10px] uppercase tracking-widest opacity-70">
-                        ({imageFormat})
-                      </span>
-                    )}
-                  </>
+          <button
+            onClick={handleConvert}
+            disabled={converting}
+            className={`flex items-center justify-center gap-2 w-full py-2.5 rounded-xl
+      text-white text-sm font-medium transition-colors mt-2
+      disabled:opacity-50 disabled:cursor-not-allowed
+      ${
+        mode === "pdf-to-pptx"
+          ? "bg-orange-500 hover:bg-orange-600 active:bg-orange-700"
+          : mode === "pdf-to-image"
+            ? "bg-rose-500 hover:bg-rose-600 active:bg-rose-700"
+            : "bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700"
+      }`}
+          >
+            {converting ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                Processing…
+              </>
+            ) : (
+              <>
+                <CurrentIcon className="w-5 h-5" />
+                Convert {files.length} {files.length === 1 ? "File" : "Files"}
+                {mode === "pdf-to-pptx" && (
+                  <span className="ml-1 text-[10px] uppercase tracking-widest opacity-70">
+                    ({pptxSlideMode})
+                  </span>
                 )}
-              </button>
+                {mode === "pdf-to-image" && (
+                  <span className="ml-1 text-[10px] uppercase tracking-widest opacity-70">
+                    ({imageFormat})
+                  </span>
+                )}
+              </>
             )}
-          </CreditGate>
+          </button>
         )}
 
         {/* Success state */}
